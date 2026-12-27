@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -477,6 +476,46 @@ img {
   color: #7c8790;
   font-size: 11px;
   line-height: 1.7;
+}
+
+/* LEADERSHIP */
+.leadership {
+  padding: 100px 0 115px;
+  background: var(--white);
+  border-top: 1px solid #e8e5de;
+}
+.leadership-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(45px, 8vw, 105px);
+  align-items: center;
+}
+.leader-portrait { position: relative; padding: 0 22px 22px 0; max-width: 440px; width: 100%; }
+.leader-portrait::before {
+  content: ""; position: absolute; inset: 22px 0 0 22px;
+  border: 1px solid var(--gold); pointer-events: none;
+}
+.leader-photo {
+  position: relative; aspect-ratio: 4 / 5; overflow: hidden;
+  background: var(--navy); display: grid; place-items: center;
+}
+.leader-placeholder { color: var(--gold-light); font: 700 48px var(--heading); letter-spacing: 5px; }
+.leader-photo img { position: absolute; inset: 0; height: 100%; object-position: center 25%; transition: transform .7s ease; }
+.leader-photo img[hidden] { display: none; }
+.leader-photo:hover img { transform: scale(1.035); }
+.leader-role { color: #8a6b35; font-size: 14px; font-weight: 700; margin-top: 12px; line-height: 1.6; }
+.leader-bio { max-width: 620px; font-size: 15px; line-height: 1.95; color: #626e78; margin-top: 25px; }
+.leader-credentials { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; border-top: 1px solid #e8e5de; margin-top: 32px; padding-top: 28px; }
+.leader-credential strong { display: block; font: 700 23px var(--heading); color: var(--navy); margin-bottom: 8px; }
+.leader-credential span { font-size: 12px; line-height: 1.7; color: #626e78; }
+@media(max-width: 768px) {
+  .leadership { padding: 75px 0; }
+  .leadership-grid { grid-template-columns: 1fr; gap: 40px; }
+  .leader-portrait { max-width: 380px; }
+}
+@media(max-width: 500px) {
+  .leader-credentials { gap: 16px; }
+  .leader-credential strong { font-size: 20px; }
 }
 
 /* SERVICES */
@@ -1277,6 +1316,56 @@ img {
     transform: none;
   }
 }
+
+/* PREMIUM MINIMALIST HEADER */
+.navbar { height: auto; background: rgba(16,30,44,.94); backdrop-filter: blur(16px); }
+.navbar.scrolled { height: auto; }
+.navbar .nav-inner { min-height: 88px; gap: 24px; transition: min-height .3s ease; }
+.navbar.scrolled .nav-inner { min-height: 72px; }
+html { scroll-padding-top: 96px; }
+.header-brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.header-logo-frame { width: 54px; height: 54px; overflow: hidden; flex-shrink: 0; position: relative; }
+.navbar .header-logo-image {
+  position: absolute;
+  width: 152px;
+  height: auto;
+  max-width: none;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -55%);
+  mix-blend-mode: lighten;
+}
+.header-brand .logo-name { white-space: nowrap; }
+.header-brand .logo-tagline { letter-spacing: 4px; }
+
+.header-actions { display:flex; align-items:center; gap:24px; margin-left:auto; }
+.header-gstin { display:flex; flex-direction:column; align-items:flex-end; gap:4px; white-space:nowrap; }
+.header-gstin span { color:#a9b1b9; font-size:9px; letter-spacing:1.5px; }
+.header-gstin strong { color:var(--gold-light); font-size:11px; font-weight:500; letter-spacing:.5px; }
+.header-separator { width:1px; height:34px; background:rgba(255,255,255,.16); }
+.header-contact { white-space:nowrap; font-size:11px; letter-spacing:1px; }
+.navbar .menu-toggle { display:flex; align-items:center; justify-content:center; width:44px; height:44px; font-size:25px; }
+.navbar .nav-links { display:flex; position:absolute; top:100%; left:auto; right:5%; width:min(420px,90vw); max-height:calc(100dvh - 100px); overflow:auto; flex-direction:column; align-items:stretch; gap:0; padding:18px 30px; background:var(--navy); border:1px solid rgba(198,166,107,.25); box-shadow:0 20px 50px #0005; opacity:0; visibility:hidden; pointer-events:none; transform:translateY(-10px); transition:opacity .25s,transform .25s,visibility .25s; }
+.navbar .nav-links.open { opacity:1; visibility:visible; pointer-events:auto; transform:translateY(0); }
+.navbar .nav-links li a { display:block; padding:17px 0; font-size:16px; border-bottom:1px solid rgba(255,255,255,.09); }
+.navbar .nav-links li:last-child a { border:0; margin:0; text-align:left; }
+@media(max-width:700px) {
+ .navbar .nav-inner { min-height:76px; gap:8px; flex-wrap:wrap; padding-block:8px; }
+ .navbar.scrolled .nav-inner { min-height:68px; }
+ .header-brand { gap:8px; }
+ .header-logo-frame { width:42px; height:42px; }
+ .navbar .header-logo-image { width:118px; }
+ .header-brand .logo-name { font-size:clamp(11px,3.4vw,16px); letter-spacing:.5px; }
+ .header-brand .logo-tagline { font-size:8px; letter-spacing:3px; }
+ .header-actions { gap:8px; }
+ .header-contact,.header-separator { display:none; }
+ .header-gstin span { font-size:8px; letter-spacing:.5px; }
+ .header-gstin strong { font-size:9px; letter-spacing:0; }
+ .navbar .menu-toggle { width:32px; }
+ html { scroll-padding-top:110px; }
+}
+@media(max-width:440px) { .header-actions { display:contents; } .header-gstin { order:3; width:100%; flex-direction:row; justify-content:flex-end; align-items:center; gap:6px; } .navbar .menu-toggle { margin-left:auto; } }
+@media(prefers-reduced-motion:reduce) { .navbar .nav-links { transition:none; } }
+
 </style>
 </head>
 
@@ -1285,16 +1374,22 @@ img {
 <!-- NAVIGATION -->
 <header class="navbar" id="navbar">
   <div class="container nav-inner">
-
-    <a href="#home" class="logo">
-      <div class="logo-symbol"><span>A</span></div>
+    <a href="#home" class="logo header-brand" aria-label="Ascent Worldwide Solutions home">
+      <div class="header-logo-frame">
+        <img src="data:image/webp;base64,UklGRlAUAABXRUJQVlA4WAoAAAAgAAAALwQALAIASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggYhIAADDSAJ0BKjAELQI+bTabSSQmIqEidVggwA2JaW7ykjcbfHr5vKqNV6PqWCN1gP3CZDOJfrf4X8i/OfYTnyex/rnOMmSh3/wPR7O3n947s3uAdHF7AfxP6S8J86d6d9on1T7bcTJAd+T3gbN3z1GH7U0+R/hSSEj610R9a6I+tdEfWuiPrXRH1roj610R9a6I+tdEfWuiPrXRH1roj610R9a6I+tdEfWuiPrXRH1roj610R9a6I+tdEfWuiPrXRH1roj610R9a6I+tdEfWuiPrXRH1roj610R9a6I+tdEfWuiPrXRH1roj610R9a6I+tdEfWuiPrXRH1roj610R9a6I+tdEfWuiPrXRH1roj610R9a6I+tdEfWuiPrXRH1roj610R9a6I+tdEfWuiPrXRH1roj610R9a6I+tdEfWuiPrXRH1roj610R9a6I9I3Ty9DGNP3fjl6BZ04EC8pOeFY8suRhqsYPfAqOH93HD+7jh/dxw/u44f3ccP7uOH93G9medB67Lkmo2/aY6WFhXsm9W21dpAwWQ4f3ccP7uOH93HD+7jh/dxw/u44f3ccdJJe2VlEkG4p+RICBanV8why9SSEj610R9a6I+tdEfWuiPrXRH1rolJ4D5DjrbpO9yj4uWbswmgvdR9PBoWAibAUahZobgx/uCAuINOjboj610R9a6I+tdEfWuiPrXRH1rKec7cLRwpOzORQq8KkihoCEh0HrkudsU00S4TcIIkmdBqxYBHQoJepJCR9a6I+tdEfWuiPrXRH1rokhZ6pDjrI6G1vSH6s8KlYYsBgzBKDPBMlSyLiqIzUEQXHbTWGBojFXtetdEfWuiPrXRH1roj610R9bCKbNWY0uga2pyolDPUomgxq2cj+Z4oR6YjP7nKPQcCDqBC5CYfBIplrw/u44f3ccP7uOH93HD+7jh/dK3m+yhRH1E06DnMIOmWoZ52qDRPuP629JjG7hvAGrSL4B4mp4hI+tdEfWuiPrXRH1roj610R6s1u9YbIQ61svCkHM9ChjRRmv+J/ifYNeVNbElhl0yT32XvG6I+tdEfWuiPrXRH1roj610L9nncLuDk2iYZ5Slb3xSRo+8VBFamMoEfNun1roj610R9a6I+tdEfWuiPrWcNSjUXjmdhCmI/WAgVSmqs70FgsXTF4+tdEfWuiPrXRH1roj610R9ZsmN91DktWuu166vLMkwfx2OqgoEPS67O9BZFxWJDjboj610R9a6I+tdEfWuiPrWcM85y15bsIrRDRQpwH3OXZ10FStpL2vWuiPrXRH1roj610R9a6I9WakPP1LCi5baXruLWdlQrGeLRQe1AIBMERv+HcLLkQH1roj610R9a6I+tdEfWuiPrNkxsJxTktf+930l5tIJAJro9eOBpgwwJpIUcG78cqqpeB4IdtDrYk4fI/wpJCR9a6I+tdEfWuiPpiZ5syunJ6LGlb7q/vDvBZHqU26PT31XfRIILV34SW0pZsUrR2JO+5pY0iUqhwTKujboj610R9a6I+tdEfWuiPrXMsY2AAMeUtIN0WrPr68e+6Rlvvtohwrxsya4+VlCRkKYh+qo4f3ccP7uOH93HD+7jh/dxw4A2hDBjPgbgonJSma0AWDx+JPtpak8+35ngwflgjwYQz03ik/T95JCR9a6I+tdEfWuiPrXRH1royuaM2QLdspgCZmMOTPP29crU99wgAN5DpwAuLkysppnBqR1roj610R9a6I+tdEfWuiPrXRPjCyWnIv+Z96zGGV+jHaPc3kZJM2e2d+J0DWL86ZExZ3Kr/HgCntfD85jgV061+8nD5H+FJISPrXRH1roj610R9a6068OY94opj7mFL9wzCFne/b1yYhchDQDGyK2ioTRDY+r96LLySEj610R9a6I+tdEfWuiPrXRH1rpgIz0j+RME3YnYT3n5y4rkUq2Go199uIMDB0R9a6I+tdEfWuiPrXRH1roj610R9a6fhcNp8tM3hU0gRFNI4A7luFJISPrXRH1roj610R9a6I+tdEfWuiPrWXsGK0bbGDmT10rTpraK58FEmMfHimAz5AkhI+tdEfWuiPrXRH1roj610R9a6I+tdEgM/tV/V/V9N/O7rNf1tB9a6I+tdEfWuiPrXRH1roj610R9a6I+tdEfWuiQNjZp8j/CkkJH1roj610R9a6I+tdEfWuiPrXRH1roj610R9a6I+tdEfWuiPrXRH1roj610R9a6I+tdEfWuiPrXRH1roj610R9aygA/vxnctuPuMQBwybwAAAZF4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAelUnYT5XoLmf+kk7mC5qlZQ3OujMEBLsiZzVTUIJlSP7ILB+1AkYgl1jbRifyeRH8rKpA/ie6DOs/gwoPU733kMC0lQCF9hI1x5STCEzQ1EBFWWSEC+Gw8fgI0p1BYgJqG5TtnHVcRcjFi7gPqzT3Ptm7ePw5dIKrvLYdpp2rjxMTnU8BkULY7I706IgSq+1wCS2PhDc+O8pPFKSvCFdI4kUJ5CGa4/b9lLIj9MsTVy2mgAATnJ1IkmUbdbUPKqZuzjNuLhJf+P8SlY9KCeYYfv/sd7qiro4CS/CFQix2DAk+LHKFQtVsG934kpEgqXH+0wuRz6H4ngcGq+kVVyiccn1OssOo4c/M7LfAJxO73XPi0RGTdKygAAHbVTVelJZppmkzuX8qB9NyKi8l1Qv6tMB+H94/iUC6kICLXyzVgUv/tgn+Ld8Xo1T/wMRpInMMbMPmVuZv4J2lxBnbiuxi2Jvhmqsj+vZdnPiC3wAADZPUaAXOUO4D584gEnhA+v3fJgBVzC6Tkihh2Ef2QXYlLpNviUazMhr5+5HZhfR6yKQvFDBcJgTQJqOaml+tBOwExPbF9lmeXYVYKpiAlfKNyR2McGyp12w2niOrlnqJ72bhLHN8wwr2rLaj32kytPZQDiEYJRY8ncoXyUfFhB7Rhz8NYN/d8yruiFA9rIAAGOIG3N+l5owXEVJqZpJY0t6XMrS8t4v6LgvYI/sguxZtr8ULNFStaBZOcXI1zgHewiaXQhMknl41QhC43HGeXc219/rGgu+KsaR+bZHWe1wbASYZ3QLXu7EVLXJjFqhLOt15PvnSNmv/TGAZ12lg3tDRVx293fZkUr90jYe29yCRGOx8nFvlFKDn/y5PYrFBZYVs79Dcucu4+gDoj6b6s/NC5MbZNPBrTDqlAAAxb8ftV9sSWf2+uYovCArW3FCil5RjEa2ml7Ys9/MP2NMhEuQgO1h03MQuAj2+y70tptCcwz06jXiT2PArEPvuJw6w5lyL2seSEiKAu0IBbrVx3vTBXyXFl0vIYroP2KXFSroOxE/28pWzHfmQ7xsAc1WPwe9qxQFx9giEBzWYqMhCyN79NMukjloemqvSOrbCpdppSzrqYOd3DKbF29SzjTAm738CuQ6OIxw/hBNwphl80O8xgAAPezxzTmBXNTPPkzEAYeGbj6kQ1oIWiy7L7c+xarF7p3oyeBaxoKF9bAdXWrV3jqgKeX+rYeou7KipWOaPdJksKWU6Arhrz23NsXpyG0JC/pHXG92R8kOofZkltUam6BWwi/pIs1B7YEuJP7M6lBlQXh2NnUrk3DzLttJnahJmPATaifF1p7xLFMeZx+MkCiF4VZLywjhX7oTPQyHDg9vq3ZjUCluMkuf7wUCgARXkLfl3CIkC55pm/v9Ln9kOgWf2qZ4ZwFiV4g3IqilDAiibNLrOZ1SexoyLbYjA+CCY6Oh4r9dfJDG2ZM/tVOWm55Uuv9tDqQrxKNWeRF6qoOt7eN0BlqwyaYo6CG5a8YwDcc094xND2cTm4WpRDRY96972ddBhahw5FHuLpbh7IAAAi6sQyI5krtlpWATGcHZE5eUBPEf0eevlOwMM38h27eMl/85pJ1CZMA6EgOqYncMEyTZwzoK8w/0FCzUWu03yzRUF46e1CmUdXDoBKGNm7HwA/LtzJMoPsYxx30AjBW7x2pafDmlLbRxB/IAs7jP197sDKSpMH8XaXO0Suj4svJcO/mQV4yKgfM9ysdAQYyAAQXTnj4x4A/h5HhLF8ldh7rgPsx4h6IL/LVFlhZpxjG6y5OOCgrNuUv8PFsXGolpXBGIPg5KnhkqLVloLUiyOyEgAIP1tEHtMgATSX61yrb6ZWOPOHTQ0JbNZjxb7A8V7V2mEUhIxb8sO4ad0nSKAYAArz9x1bdsR3eYeMWNTv+lvgZt6fPNEzT18984/rs9ObTYRg7Pkb4CV+bf2uDml476uivCyA1vh+edSnBLY+NqbJ/NA73pl3rVKlxqAKN+D+ejSqpjBQimuKyJrATbiUV2W7PAfYP5Uh/LAANVldFAeU2NrObG4hbLZ+GheJZS5EGzcnivDtvxT/CKKZbOYHr3VTVZ2pTSq929XEco95HN8Q8owRjXvDvQhcSG+HABFBqmN2rSs2Clubfa/tGFgW414g0ACH/vFiyXoIFS/hFFTzweK+wpS6R6hYwrM94fiJ3lrk5KV6O+DI2TuzbyVAfUHlc9QZpb8uQB8L2ogPXfx4NQxlPhIxSIv9kQWjOQ/hFT4tLimbYdE1j38h4aKrlEkAAYHlcfUgAqEZQgtOwukIPPvq3wODmIyfAIklJ6MmoqANyeji76GgR7g3+ZI9az0OSQLPhirVjVTxrrxgKEPM8A7lAWpDBouHRjG+Rp026fIEws0Z3RVU34IeV8lfnl30X8cHKuSsmOPY8H6HYvSNNtzhO8Y8ExCA6wcLudIB/nzWfkQfkXFJq+b64UlPDlKNBlQb+tcHeHAB+vCrIdL890vXMpKuNeFZFukAAF2daK2pr/k1dspIZYiU2CXvfk4BePN6rbNtvjKqIKkW3TbfMzAxs9T/GLbgWZ8kpEdHuXrfNkL2JVuN84l9CmA0K0q2EbrF4CqZbqtYn/kDmltQsDmMlDnFaztvmI5x+Hd495mJNO3x9vXLImWbFuLp1a2PaIaAeYk/CIzNyy0TiiybxmzrlvqOe0VLGA+0kM35kZyq5lCtaoWa+t/YZ+4AAAKHOpB6fwmXkUS1rdjRDd62tqy9g945cBtauPAiWlpzfKB6mUgSKg/5EvKA5Ss6ms9MFg3grJvLRIvpVfoLOt79I6+EZ1JuwUGZl63kJWQZYXSAAxmBPjLe5sQpjOBMod5JgANLyDmNZlZl5fEw3U9qjSFAsQJ79HcqeYokThKnRKfW9O35RqTVAFJ7mvcsN+TdFdpBHrwCTp4n0qmU4/KBDY29M3ZwCE1uIYZkbddkEwSJ1k7saMBr3FIM9+Wxdh4DsNM8y4uvMiy4etnkRXgNtKxOk8sy4vAT7cX+DQ+d0vpzncS48AAPEB3qv36BoL/VKqdjtIrjSZBLC5vkgkAlG1IqB8cIJJDPCLBej4ioel05fRpMyBBAkA1JuydWBRY4pp75wp/qbOz2z5+gtK4kQkM9BFDluxI31mR/JbIXFNehZuZCV6iEHars3yh7em7O11h41A+Zs92ln8L80R2I009DCMwAADl7CZXL8Yio+BGo2HLWj0RzunBaPSPL3ZSPPnWkMlaV7xHdSluFt2kSjamkSlyCnmVqFsFZOuo0iV64OKEPypy9/N1+o8awsapvHXvlRorlBHXacIYYqH0Lf1tTiy8XrQ9Xng7dymqYIFM3Ie21g4KRId8WeZjapuNqAGbeua0gSzp2tgK30Ouy9RvDnJVORfwA5EXTJG/hc+tbJyVt5AUdIzbcllDDfODYjr4TOMwAAAwlaCoB5LpNOOhP/sTgb3DbbwY2rE4ZZfOlvzXzVBkIO6hKNT1US6pemlpvw2OCBLKhXUzVgWid704CqIcM/XIjWJadSzlt9cshXcpFTS3yBGxgJ29UBp6fCUwMvPhf3v2mFz06R26w6iToz+bfQrFAOsTytHdafRv/q8AAADh2I1TNAjFHnrRW1yAcf/93v5tvzT2oEA1sHUZc5tKJp7nONiMntetl5vNF7ohIKlHggkRhxt+l3V4fNAqOayI47QAAAA1ClPUk818XvXRZqxZtXtTwHI1eHQC1OfGaFgbLsxwxh8vmaLDZ0pfJAiWaHrvV31YRd6PyAAANH0+ByCqB4ZgyBHrXL6TwQD4t2eveFcQ2NJ4ILHONOgIdUVtZCZqVetCpsObPoD5KIn9d5JF/tTw0PnnJ6MBHSHnxJoL3GAPJwKT9YULXer6kXLW/oZmpOn+DIceMaSUoAAAsTrDYHyGa247+ey86g9oPMfV6WCIrlmTZAAAAAAAAAAAAAAAAAAA" alt="AW" class="header-logo-image">
+      </div>
       <div>
         <div class="logo-name">ASCENT<span>WORLDWIDE</span></div>
-        <span class="logo-tagline">GLOBAL TRADE PARTNERS</span>
+        <span class="logo-tagline">SOLUTIONS</span>
       </div>
     </a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <div class="header-actions">
+      <div class="header-gstin"><span>GST REGISTERED · INDIA</span><strong>GSTIN: 27AEEPW2425H1ZE</strong></div>
+      <div class="header-separator" aria-hidden="true"></div>
+      <a href="#contact" class="nav-cta header-contact">CONTACT ↗</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false">☰</button>
+    </div>
 
     <ul class="nav-links" id="navLinks">
       <li><a href="#home">Home</a></li>
@@ -1729,6 +1824,37 @@ img {
   </div>
 </section>
 
+
+<!-- LEADERSHIP -->
+<section class="leadership" id="leadership" aria-labelledby="leader-name">
+  <div class="container leadership-grid">
+    <div class="leader-portrait reveal">
+      <div class="leader-photo">
+        <span class="leader-placeholder" aria-hidden="true">AW</span>
+        <img src="ashish.jpg" alt="Ashish Wagh, Director of Ascent Worldwide Solutions" loading="lazy" onerror="this.hidden=true">
+      </div>
+    </div>
+    <div class="leader-content reveal">
+      <div class="section-label">OUR LEADERSHIP</div>
+      <h2 class="section-title" id="leader-name">Ashish Wagh</h2>
+      <p class="leader-role">Director, Ascent Worldwide Solutions</p>
+      <p class="leader-bio">
+        A Mechanical Engineer with a Master’s in Supply Chain and Logistics Management from the United Kingdom, Ashish brings three years of international industry experience to Ascent Worldwide Solutions. He combines technical precision with global logistics expertise to deliver seamless, reliable, and compliant import-export operations worldwide.
+      </p>
+      <div class="leader-credentials">
+        <div class="leader-credential">
+          <strong>3 Years</strong>
+          <span>International industry experience</span>
+        </div>
+        <div class="leader-credential">
+          <strong>UK Master’s</strong>
+          <span>Supply Chain and Logistics Management</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- PROCESS -->
 <section class="process">
   <div class="container">
@@ -1796,7 +1922,7 @@ img {
           <div class="icon">✉</div>
           <div>
             <h4>EMAIL US</h4>
-            <a href="mailto:info@ascentworldwide.com">info@ascentworldwide.com</a>
+            <a href="mailto:info@ascentworldwide.co.in">info@ascentworldwide.co.in</a>
           </div>
         </div>
 
@@ -1895,6 +2021,7 @@ img {
       <div class="footer-links">
         <a href="#home">Home</a>
         <a href="#about">About</a>
+        <a href="#leadership">Leadership</a>
         <a href="#services">Services</a>
         <a href="#products">Products</a>
         <a href="#contact">Contact</a>
@@ -1912,7 +2039,7 @@ img {
 
 <!-- WHATSAPP -->
 <a class="whatsapp"
-   href="https://wa.me/91XXXXXXXXXX"
+   href="https://wa.me/919730601001"
    target="_blank"
    rel="noopener noreferrer"
    aria-label="Contact us on WhatsApp">
@@ -1944,6 +2071,16 @@ document.querySelectorAll(".nav-links a").forEach(link => {
     menuToggle.textContent = "☰";
     menuToggle.setAttribute("aria-expanded", "false");
   });
+});
+
+// Close navigation on Escape or outside click.
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && navLinks.classList.contains("open")) {
+    menuToggle.click(); menuToggle.focus();
+  }
+});
+document.addEventListener("click", event => {
+  if (!navbar.contains(event.target) && navLinks.classList.contains("open")) menuToggle.click();
 });
 
 // SCROLL REVEAL ANIMATIONS
@@ -1990,7 +2127,7 @@ document.getElementById("enquiryForm").addEventListener("submit", function(e) {
     "\n\nMessage:\n" + message
   );
 
-  const recipient = "info@ascentworldwide.com";
+  const recipient = "info@ascentworldwide.co.in";
 
   window.location.href =
     "mailto:" + recipient + "?subject=" + subject + "&body=" + body;
