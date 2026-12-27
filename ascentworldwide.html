@@ -1,0 +1,2002 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101e2c">
+<meta name="description" content="AscentWorldwide - Connecting businesses across borders through trusted import, export and global trade solutions.">
+<title>AscentWorldwide | Global Trade. Trusted Connections.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #101e2c;
+  --navy-light: #192c3e;
+  --gold: #c6a66b;
+  --gold-light: #e3c995;
+  --cream: #f7f5f0;
+  --white: #ffffff;
+  --muted: #89939d;
+  --text: #283542;
+  --font: 'DM Sans', sans-serif;
+  --heading: 'Manrope', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--cream);
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.container {
+  width: min(1180px, 90%);
+  margin: auto;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.section-label::before {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.section-title {
+  font-family: var(--heading);
+  font-size: clamp(32px, 4vw, 49px);
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -1.8px;
+}
+
+.section-description {
+  color: #75808a;
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 560px;
+  margin-top: 18px;
+}
+
+/* NAVIGATION */
+
+.navbar {
+  height: 88px;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  background: rgba(16, 30, 44, .97);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  transition: .3s ease;
+}
+
+.navbar.scrolled {
+  height: 72px;
+  background: rgba(16,30,44,.98);
+  box-shadow: 0 8px 30px rgba(0,0,0,.15);
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+}
+
+.logo-symbol {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--gold);
+  display: grid;
+  place-items: center;
+  color: var(--gold-light);
+  font-family: var(--heading);
+  font-size: 21px;
+  font-weight: 800;
+  transform: rotate(45deg);
+}
+
+.logo-symbol span {
+  transform: rotate(-45deg);
+}
+
+.logo-name {
+  font-family: var(--heading);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.logo-name span {
+  color: var(--gold);
+}
+
+.logo-tagline {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: #a9b1b9;
+  margin-top: 4px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 12px;
+  color: #d4d9de;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--gold-light);
+}
+
+.nav-cta {
+  padding: 13px 22px;
+  border: 1px solid var(--gold);
+  color: var(--gold-light) !important;
+  transition: .3s;
+}
+
+.nav-cta:hover {
+  background: var(--gold);
+  color: var(--navy) !important;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 750px;
+  height: 100vh;
+  max-height: 950px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(9,22,35,.94) 0%, rgba(9,22,35,.77) 48%, rgba(9,22,35,.22) 100%),
+    url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=2200&q=85') center/cover;
+  color: white;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(9,22,35,.55), transparent 35%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding-top: 75px;
+  max-width: 750px;
+  animation: heroEnter 1.2s ease both;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold-light);
+  letter-spacing: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+.hero-tag::before {
+  content: "";
+  height: 1px;
+  width: 35px;
+  background: var(--gold);
+}
+
+.hero h1 {
+  font-family: var(--heading);
+  font-size: clamp(45px, 6.7vw, 83px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -4px;
+}
+
+.hero h1 span {
+  color: var(--gold-light);
+  font-weight: 500;
+  font-style: italic;
+}
+
+.hero-description {
+  font-size: 15px;
+  color: #c5ccd2;
+  line-height: 1.9;
+  max-width: 520px;
+  margin: 27px 0 38px;
+}
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 27px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  transition: .3s;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.btn-gold:hover {
+  background: var(--gold-light);
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  color: white;
+  border-color: rgba(255,255,255,.45);
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 35px;
+  left: 5%;
+  right: 5%;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hero-bottom p {
+  font-size: 10px;
+  color: #c5ccd2;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.scroll-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  color: white;
+  letter-spacing: 2px;
+}
+
+.scroll-indicator span {
+  height: 40px;
+  width: 1px;
+  background: var(--gold);
+  animation: scrollLine 1.8s infinite;
+}
+
+/* INTRO STRIP */
+
+.intro-strip {
+  background: var(--gold);
+  padding: 22px 0;
+  overflow: hidden;
+}
+
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.marquee span {
+  font-family: var(--heading);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  padding: 0 40px;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.marquee span::after {
+  content: "✦";
+  margin-left: 80px;
+}
+
+/* ABOUT */
+
+.about {
+  padding: 120px 0;
+  background: var(--cream);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 95px;
+  align-items: center;
+}
+
+.about-images {
+  position: relative;
+  padding: 0 35px 35px 0;
+}
+
+.about-main-img {
+  height: 510px;
+  width: 100%;
+}
+
+.about-small-img {
+  position: absolute;
+  width: 48%;
+  height: 230px;
+  right: 0;
+  bottom: 0;
+  border: 10px solid var(--cream);
+}
+
+.about-stamp {
+  position: absolute;
+  top: 35px;
+  left: -20px;
+  background: var(--navy);
+  color: white;
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: var(--heading);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 1px;
+  border: 1px solid var(--gold);
+  padding: 15px;
+}
+
+.about-content .section-description {
+  max-width: 100%;
+}
+
+.about-features {
+  margin-top: 35px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.feature {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.feature-icon {
+  min-width: 38px;
+  height: 38px;
+  border: 1px solid #d8c49d;
+  color: #a6874e;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+}
+
+.feature h4 {
+  font-family: var(--heading);
+  font-size: 13px;
+  color: var(--navy);
+  margin-bottom: 7px;
+}
+
+.feature p {
+  color: #7c8790;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* SERVICES */
+
+.services {
+  background: var(--navy);
+  padding: 115px 0;
+  color: white;
+}
+
+.services-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  margin-bottom: 55px;
+}
+
+.services .section-title {
+  color: white;
+}
+
+.services .section-description {
+  color: #a7b1ba;
+  max-width: 380px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  border-top: 1px solid rgba(255,255,255,.14);
+  border-left: 1px solid rgba(255,255,255,.14);
+}
+
+.service-card {
+  min-height: 260px;
+  padding: 40px 32px;
+  border-right: 1px solid rgba(255,255,255,.14);
+  border-bottom: 1px solid rgba(255,255,255,.14);
+  transition: .4s;
+}
+
+.service-card:hover {
+  background: var(--navy-light);
+  transform: translateY(-5px);
+}
+
+.service-number {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.service-icon {
+  font-size: 30px;
+  margin: 30px 0 20px;
+  color: var(--gold-light);
+}
+
+.service-card h3 {
+  font-family: var(--heading);
+  font-size: 18px;
+  margin-bottom: 13px;
+}
+
+.service-card p {
+  color: #a7b1ba;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* PRODUCTS */
+
+.products {
+  padding: 120px 0;
+  background: #fff;
+}
+
+.products-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 25px;
+}
+
+.product-card {
+  background: var(--cream);
+  overflow: hidden;
+  position: relative;
+}
+
+.product-image {
+  height: 280px;
+  overflow: hidden;
+  position: relative;
+}
+
+.product-image img {
+  height: 100%;
+  transition: transform .7s ease;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.08);
+}
+
+.product-number {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 8px 12px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.product-info {
+  padding: 27px;
+}
+
+.product-info h3 {
+  font-family: var(--heading);
+  color: var(--navy);
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.product-info p {
+  color: #7e8992;
+  font-size: 12px;
+  line-height: 1.8;
+  min-height: 44px;
+}
+
+.product-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #a1844d;
+  font-size: 11px;
+  font-weight: 700;
+  margin-top: 22px;
+  letter-spacing: 1px;
+}
+
+.product-link span {
+  transition: .3s;
+}
+
+.product-card:hover .product-link span {
+  transform: translateX(7px);
+}
+
+/* GLOBAL REACH */
+
+.global {
+  background:
+    linear-gradient(rgba(12,28,42,.92),rgba(12,28,42,.94)),
+    url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1800&q=80') center/cover;
+  padding: 115px 0;
+  color: white;
+  text-align: center;
+}
+
+.global .section-label {
+  justify-content: center;
+}
+
+.global .section-label::after {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.global .section-title {
+  color: white;
+  max-width: 700px;
+  margin: auto;
+}
+
+.global-description {
+  max-width: 650px;
+  margin: 22px auto 60px;
+  color: #aeb8c0;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+.global-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  border: 1px solid rgba(255,255,255,.18);
+}
+
+.global-item {
+  padding: 35px 20px;
+  border-right: 1px solid rgba(255,255,255,.18);
+}
+
+.global-item:last-child {
+  border-right: 0;
+}
+
+.global-item h3 {
+  font-family: var(--heading);
+  color: var(--gold-light);
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.global-item p {
+  color: #aeb8c0;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* WHY US */
+
+.why-us {
+  padding: 120px 0;
+  background: var(--cream);
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 90px;
+  align-items: center;
+}
+
+.why-image {
+  height: 560px;
+  position: relative;
+}
+
+.why-image img {
+  height: 100%;
+}
+
+.why-image-caption {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 75%;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 25px;
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.why-list {
+  margin-top: 35px;
+}
+
+.why-item {
+  display: flex;
+  gap: 20px;
+  padding: 23px 0;
+  border-bottom: 1px solid #dedbd4;
+}
+
+.why-item:first-child {
+  border-top: 1px solid #dedbd4;
+}
+
+.why-icon {
+  font-size: 22px;
+  color: #ad9059;
+  min-width: 30px;
+}
+
+.why-item h4 {
+  font-family: var(--heading);
+  color: var(--navy);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.why-item p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #7e8992;
+}
+
+/* PROCESS */
+
+.process {
+  padding: 100px 0;
+  background: white;
+}
+
+.process-heading {
+  text-align: center;
+}
+
+.process-heading .section-label {
+  justify-content: center;
+}
+
+.process-heading .section-label::after {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.process-heading .section-description {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 25px;
+  margin-top: 65px;
+}
+
+.process-step {
+  position: relative;
+  padding: 28px;
+  border: 1px solid #e8e5de;
+  transition: .3s;
+}
+
+.process-step:hover {
+  border-color: var(--gold);
+  transform: translateY(-7px);
+}
+
+.process-step .step-no {
+  font-family: var(--heading);
+  font-size: 35px;
+  font-weight: 800;
+  color: #e0d5bf;
+}
+
+.process-step h3 {
+  font-family: var(--heading);
+  color: var(--navy);
+  font-size: 16px;
+  margin: 20px 0 12px;
+}
+
+.process-step p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #7e8992;
+}
+
+/* CONTACT */
+
+.contact {
+  padding: 115px 0;
+  background: var(--navy);
+  color: white;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 90px;
+}
+
+.contact .section-title {
+  color: white;
+}
+
+.contact .section-description {
+  color: #aab5be;
+}
+
+.contact-details {
+  margin-top: 40px;
+}
+
+.contact-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 27px;
+}
+
+.contact-detail .icon {
+  color: var(--gold);
+  font-size: 20px;
+  width: 28px;
+}
+
+.contact-detail h4 {
+  font-family: var(--heading);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.contact-detail p, .contact-detail a {
+  font-size: 12px;
+  color: #aab5be;
+  line-height: 1.8;
+}
+
+.contact-form {
+  background: white;
+  padding: 42px;
+  color: var(--navy);
+}
+
+.contact-form h3 {
+  font-family: var(--heading);
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.contact-form > p {
+  font-size: 12px;
+  color: #85909a;
+  margin-bottom: 28px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-group {
+  margin-bottom: 19px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  border: 1px solid #e4e5e5;
+  background: #fafafa;
+  padding: 14px;
+  outline: none;
+  color: var(--navy);
+  font-size: 12px;
+  transition: .3s;
+  border-radius: 0;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.contact-form button {
+  width: 100%;
+  border: 0;
+}
+
+/* FOOTER */
+
+.footer {
+  background: #0b1722;
+  color: white;
+  padding: 60px 0 25px;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255,255,255,.13);
+}
+
+.footer-top p {
+  color: #a6b0b8;
+  font-size: 12px;
+  line-height: 1.8;
+  max-width: 400px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.footer-links a {
+  font-size: 11px;
+  color: #a6b0b8;
+  transition: .3s;
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 25px;
+  color: #77848f;
+  font-size: 10px;
+}
+
+/* FLOATING WHATSAPP */
+
+.whatsapp {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 999;
+  width: 54px;
+  height: 54px;
+  background: #25D366;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 25px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.2);
+  transition: .3s;
+}
+
+.whatsapp:hover {
+  transform: scale(1.1);
+}
+
+/* REVEAL ANIMATIONS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scrollLine {
+  0%, 100% { opacity: .3; transform: scaleY(.6); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+  .nav-links {
+    gap: 20px;
+  }
+
+  .about-grid, .why-grid {
+    gap: 45px;
+  }
+
+  .contact-grid {
+    gap: 40px;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width: 768px) {
+  .navbar {
+    height: 75px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    background: var(--navy);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px 5% 20px;
+    display: none;
+    border-top: 1px solid rgba(255,255,255,.1);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links li a {
+    display: block;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+
+  .nav-cta {
+    display: inline-block !important;
+    margin-top: 12px;
+    text-align: center;
+  }
+
+  .hero {
+    min-height: 700px;
+    height: 90vh;
+    background-position: 58% center;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .hero-bottom {
+    bottom: 25px;
+  }
+
+  .hero-bottom p {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .about, .products, .why-us, .contact {
+    padding: 85px 0;
+  }
+
+  .about-grid, .why-grid, .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-images {
+    margin: 15px;
+  }
+
+  .about-main-img {
+    height: 380px;
+  }
+
+  .about-small-img {
+    height: 160px;
+  }
+
+  .services {
+    padding: 85px 0;
+  }
+
+  .services-heading, .products-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .service-card {
+    padding: 30px 22px;
+  }
+
+  .global-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .global-item:nth-child(2) {
+    border-right: 0;
+  }
+
+  .global-item:nth-child(-n+2) {
+    border-bottom: 1px solid rgba(255,255,255,.18);
+  }
+
+  .why-image {
+    height: 400px;
+  }
+
+  .contact-form {
+    padding: 30px 22px;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media(max-width: 500px) {
+  .logo-name {
+    font-size: 16px;
+  }
+
+  .logo-symbol {
+    width: 35px;
+    height: 35px;
+    font-size: 17px;
+  }
+
+  .hero h1 {
+    font-size: 46px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .hero-buttons {
+    align-items: stretch;
+    flex-direction: column;
+    max-width: 240px;
+  }
+
+  .about-features {
+    grid-template-columns: 1fr;
+  }
+
+  .services-grid, .products-grid, .process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-image {
+    height: 250px;
+  }
+
+  .global-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .global-item {
+    padding: 25px 12px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+
+  .hero-bottom p {
+    max-width: 180px;
+    line-height: 1.8;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+
+    <a href="#home" class="logo">
+      <div class="logo-symbol"><span>A</span></div>
+      <div>
+        <div class="logo-name">ASCENT<span>WORLDWIDE</span></div>
+        <span class="logo-tagline">GLOBAL TRADE PARTNERS</span>
+      </div>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#services">Our Services</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#global">Global Reach</a></li>
+      <li><a href="#contact" class="nav-cta">Get In Touch ↗</a></li>
+    </ul>
+
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+
+      <div class="hero-tag">Your Gateway to Global Trade</div>
+
+      <h1>
+        Connecting Markets.<br>
+        Creating <span>Possibilities.</span>
+      </h1>
+
+      <p class="hero-description">
+        At AscentWorldwide, we bring businesses closer through
+        dependable import-export solutions, quality-driven sourcing
+        and seamless international trade connections.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#products" class="btn btn-gold">EXPLORE OUR PRODUCTS ↗</a>
+        <a href="#about" class="btn btn-outline">DISCOVER ASCENTWORLDWIDE</a>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <p>Connecting businesses beyond borders</p>
+    <div class="scroll-indicator">
+      SCROLL TO EXPLORE <span></span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="intro-strip">
+  <div class="marquee">
+    <span>Global Sourcing</span>
+    <span>International Trade</span>
+    <span>Quality Assurance</span>
+    <span>Import & Export</span>
+    <span>Business Partnerships</span>
+    <span>Global Sourcing</span>
+    <span>International Trade</span>
+    <span>Quality Assurance</span>
+    <span>Import & Export</span>
+    <span>Business Partnerships</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container about-grid">
+
+    <div class="about-images reveal">
+      <img class="about-main-img"
+        src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1000&q=85"
+        alt="International shipping containers">
+
+      <img class="about-small-img"
+        src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=700&q=85"
+        alt="Global logistics warehouse">
+
+      <div class="about-stamp">
+        GLOBAL<br>TRADE<br>PARTNERS
+      </div>
+    </div>
+
+    <div class="about-content reveal">
+      <div class="section-label">ABOUT ASCENTWORLDWIDE</div>
+
+      <h2 class="section-title">
+        Taking Businesses<br>
+        Beyond <span style="color:#b39761">Borders.</span>
+      </h2>
+
+      <p class="section-description">
+        AscentWorldwide is built around a simple vision: making
+        international trade more accessible, reliable and efficient
+        for businesses across the world.
+      </p>
+
+      <p class="section-description">
+        We focus on connecting suppliers and buyers, identifying
+        sourcing opportunities and facilitating trade across
+        international markets. Our approach is rooted in quality,
+        transparency and long-term business relationships.
+      </p>
+
+      <div class="about-features">
+
+        <div class="feature">
+          <div class="feature-icon">◇</div>
+          <div>
+            <h4>Quality Focus</h4>
+            <p>Committed to product standards and sourcing quality.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">◎</div>
+          <div>
+            <h4>Global Outlook</h4>
+            <p>Building connections across international markets.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">↗</div>
+          <div>
+            <h4>Reliable Approach</h4>
+            <p>Clear communication and dependable coordination.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="feature-icon">✧</div>
+          <div>
+            <h4>Long-Term Vision</h4>
+            <p>Relationships built on trust and mutual growth.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+
+    <div class="services-heading reveal">
+      <div>
+        <div class="section-label">WHAT WE DO</div>
+        <h2 class="section-title">Trade Solutions.<br>Without Boundaries.</h2>
+      </div>
+
+      <p class="section-description">
+        From identifying opportunities to coordinating international
+        shipments, we aim to simplify the complexities of global trade.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="service-number">01 / EXPORT</div>
+        <div class="service-icon">↗</div>
+        <h3>Export Solutions</h3>
+        <p>
+          Connecting quality products and suppliers from India
+          with buyers and opportunities in international markets.
+        </p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-number">02 / IMPORT</div>
+        <div class="service-icon">↙</div>
+        <h3>Import Solutions</h3>
+        <p>
+          Facilitating international sourcing and procurement
+          opportunities to help businesses access global markets.
+        </p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-number">03 / SOURCING</div>
+        <div class="service-icon">⌕</div>
+        <h3>Global Sourcing</h3>
+        <p>
+          Identifying suitable suppliers, products and sourcing
+          opportunities based on business requirements.
+        </p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-number">04 / TRADE</div>
+        <div class="service-icon">⇄</div>
+        <h3>Trade Coordination</h3>
+        <p>
+          Supporting trade communication, documentation
+          coordination and shipment-related processes.
+        </p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-number">05 / PARTNERSHIPS</div>
+        <div class="service-icon">♧</div>
+        <h3>Business Partnerships</h3>
+        <p>
+          Building meaningful connections between manufacturers,
+          suppliers, distributors and international buyers.
+        </p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-number">06 / LOGISTICS</div>
+        <div class="service-icon">▤</div>
+        <h3>Logistics Coordination</h3>
+        <p>
+          Coordinating with logistics partners to support
+          smooth and organized movement of goods.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="container">
+
+    <div class="products-heading reveal">
+      <div>
+        <div class="section-label">OUR PRODUCT PORTFOLIO</div>
+        <h2 class="section-title">Products That<br>Connect Markets.</h2>
+      </div>
+
+      <p class="section-description">
+        Exploring opportunities across diverse product categories,
+        connecting quality-focused suppliers with international buyers.
+      </p>
+    </div>
+
+    <div class="products-grid">
+
+      <article class="product-card reveal">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=85"
+            alt="Fresh agricultural produce" loading="lazy">
+          <span class="product-number">01</span>
+        </div>
+        <div class="product-info">
+          <h3>Agricultural Products</h3>
+          <p>Fresh produce, grains, pulses and other agricultural commodities.</p>
+          <a href="#contact" class="product-link">ENQUIRE NOW <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=85"
+            alt="Textile and fabric materials" loading="lazy">
+          <span class="product-number">02</span>
+        </div>
+        <div class="product-info">
+          <h3>Textiles & Garments</h3>
+          <p>Fabric, apparel, garments and textile-related products.</p>
+          <a href="#contact" class="product-link">ENQUIRE NOW <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=85"
+            alt="Industrial metal materials" loading="lazy">
+          <span class="product-number">03</span>
+        </div>
+        <div class="product-info">
+          <h3>Metals & Industrial Products</h3>
+          <p>Metal products, copper materials and industrial supplies.</p>
+          <a href="#contact" class="product-link">ENQUIRE NOW <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=800&q=85"
+            alt="Handcrafted wooden products" loading="lazy">
+          <span class="product-number">04</span>
+        </div>
+        <div class="product-info">
+          <h3>Handicrafts & Wooden Products</h3>
+          <p>Handcrafted products, decorative pieces and wooden articles.</p>
+          <a href="#contact" class="product-link">ENQUIRE NOW <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=800&q=85"
+            alt="Glass and manufactured products" loading="lazy">
+          <span class="product-number">05</span>
+        </div>
+        <div class="product-info">
+          <h3>Glass & Manufactured Goods</h3>
+          <p>Glass articles and selected manufactured consumer products.</p>
+          <a href="#contact" class="product-link">ENQUIRE NOW <span>→</span></a>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=85"
+            alt="Engineering and machinery products" loading="lazy">
+          <span class="product-number">06</span>
+        </div>
+        <div class="product-info">
+          <h3>Engineering & Other Goods</h3>
+          <p>Selected engineering products and other trade opportunities.</p>
+          <a href="#contact" class="product-link">ENQUIRE NOW <span>→</span></a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL REACH -->
+<section class="global" id="global">
+  <div class="container">
+
+    <div class="section-label">OUR GLOBAL VISION</div>
+
+    <h2 class="section-title reveal">
+      One World. Countless<br>Business Opportunities.
+    </h2>
+
+    <p class="global-description reveal">
+      We believe meaningful international trade starts with
+      understanding markets, building relationships and creating
+      opportunities that benefit businesses across borders.
+    </p>
+
+    <div class="global-grid reveal">
+
+      <div class="global-item">
+        <h3>Asia</h3>
+        <p>Connecting with emerging and established Asian markets.</p>
+      </div>
+
+      <div class="global-item">
+        <h3>Middle East</h3>
+        <p>Exploring sourcing and trading opportunities across the region.</p>
+      </div>
+
+      <div class="global-item">
+        <h3>Europe</h3>
+        <p>Building connections with international buyers and suppliers.</p>
+      </div>
+
+      <div class="global-item">
+        <h3>Africa & Beyond</h3>
+        <p>Expanding possibilities through global trade partnerships.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-us">
+  <div class="container why-grid">
+
+    <div class="why-image reveal">
+      <img src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&w=1100&q=85"
+        alt="Global cargo transportation" loading="lazy">
+
+      <div class="why-image-caption">
+        Building Trade Relationships That Go Beyond Transactions.
+      </div>
+    </div>
+
+    <div class="why-content reveal">
+      <div class="section-label">THE ASCENT ADVANTAGE</div>
+
+      <h2 class="section-title">
+        Why Work With<br>AscentWorldwide?
+      </h2>
+
+      <p class="section-description">
+        We believe successful global trade is built on more than
+        transactions. It requires trust, communication, consistency
+        and an understanding of business needs.
+      </p>
+
+      <div class="why-list">
+
+        <div class="why-item">
+          <div class="why-icon">✧</div>
+          <div>
+            <h4>Quality-Oriented Approach</h4>
+            <p>We emphasize product specifications and quality expectations in trade discussions.</p>
+          </div>
+        </div>
+
+        <div class="why-item">
+          <div class="why-icon">◎</div>
+          <div>
+            <h4>Transparent Communication</h4>
+            <p>Clear coordination and communication throughout the business process.</p>
+          </div>
+        </div>
+
+        <div class="why-item">
+          <div class="why-icon">↗</div>
+          <div>
+            <h4>Flexible Trade Solutions</h4>
+            <p>Business discussions shaped around individual sourcing and trading requirements.</p>
+          </div>
+        </div>
+
+        <div class="why-item">
+          <div class="why-icon">◇</div>
+          <div>
+            <h4>Relationship-Driven Business</h4>
+            <p>Focused on developing long-term, mutually beneficial business relationships.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="container">
+
+    <div class="process-heading reveal">
+      <div class="section-label">HOW WE WORK</div>
+      <h2 class="section-title">A Clearer Path to Global Trade.</h2>
+      <p class="section-description">
+        A straightforward approach to understanding requirements
+        and facilitating international business opportunities.
+      </p>
+    </div>
+
+    <div class="process-grid">
+
+      <div class="process-step reveal">
+        <div class="step-no">01</div>
+        <h3>Understand</h3>
+        <p>We understand your product, sourcing or international trade requirements.</p>
+      </div>
+
+      <div class="process-step reveal">
+        <div class="step-no">02</div>
+        <h3>Connect</h3>
+        <p>We explore suitable suppliers, buyers and business opportunities.</p>
+      </div>
+
+      <div class="process-step reveal">
+        <div class="step-no">03</div>
+        <h3>Coordinate</h3>
+        <p>We discuss specifications, terms and the required trade coordination.</p>
+      </div>
+
+      <div class="process-step reveal">
+        <div class="step-no">04</div>
+        <h3>Deliver</h3>
+        <p>We work towards a smooth and organized transaction with relevant partners.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+
+    <div class="contact-content reveal">
+      <div class="section-label">LET'S CONNECT</div>
+
+      <h2 class="section-title">
+        Let's Build<br>
+        Something <span style="color:var(--gold-light)">Global.</span>
+      </h2>
+
+      <p class="section-description">
+        Looking for a reliable trading partner? Have a sourcing
+        requirement or an international business opportunity?
+        We'd be happy to hear from you.
+      </p>
+
+      <div class="contact-details">
+
+        <div class="contact-detail">
+          <div class="icon">✉</div>
+          <div>
+            <h4>EMAIL US</h4>
+            <a href="mailto:info@ascentworldwide.com">info@ascentworldwide.com</a>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="icon">⌖</div>
+          <div>
+            <h4>OUR BASE</h4>
+            <p>India | Connecting with Global Markets</p>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="icon">◷</div>
+          <div>
+            <h4>BUSINESS ENQUIRIES</h4>
+            <p>Available for international trade discussions.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <h3>Send Us An Enquiry</h3>
+      <p>Tell us about your requirements and let's start a conversation.</p>
+
+      <form id="enquiryForm">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" placeholder="Your name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" placeholder="Your email" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX">
+          </div>
+
+          <div class="form-group">
+            <label for="interest">Enquiry Type *</label>
+            <select id="interest" required>
+              <option value="">Select an option</option>
+              <option>Export Enquiry</option>
+              <option>Import Enquiry</option>
+              <option>Product Sourcing</option>
+              <option>Business Partnership</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Your Message *</label>
+          <textarea id="message" placeholder="Tell us about your product or business requirement..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-gold">
+          SUBMIT ENQUIRY ↗
+        </button>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+
+    <div class="footer-top">
+
+      <a href="#home" class="logo">
+        <div class="logo-symbol"><span>A</span></div>
+        <div>
+          <div class="logo-name">ASCENT<span>WORLDWIDE</span></div>
+          <span class="logo-tagline">GLOBAL TRADE PARTNERS</span>
+        </div>
+      </a>
+
+      <p>
+        Connecting businesses across borders through
+        trusted relationships, sourcing and global trade opportunities.
+      </p>
+
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#products">Products</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> AscentWorldwide. All Rights Reserved.</p>
+      <p>GLOBAL TRADE. TRUSTED CONNECTIONS.</p>
+    </div>
+
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a class="whatsapp"
+   href="https://wa.me/91XXXXXXXXXX"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="Contact us on WhatsApp">
+  ☎
+</a>
+
+<script>
+
+// NAVBAR SCROLL EFFECT
+const navbar = document.getElementById("navbar");
+
+window.addEventListener("scroll", () => {
+  navbar.classList.toggle("scrolled", window.scrollY > 50);
+});
+
+// MOBILE MENU
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuToggle.textContent = isOpen ? "✕" : "☰";
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+// SCROLL REVEAL ANIMATIONS
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("active");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  revealObserver.observe(element);
+});
+
+// FOOTER YEAR
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// ENQUIRY FORM
+document.getElementById("enquiryForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const interest = document.getElementById("interest").value;
+  const message = document.getElementById("message").value.trim();
+
+  if (!name || !email || !interest || !message) {
+    alert("Please fill in all required fields.");
+    return;
+  }
+
+  const subject = encodeURIComponent("Business Enquiry - AscentWorldwide");
+
+  const body = encodeURIComponent(
+    "Name: " + name +
+    "\nEmail: " + email +
+    "\nPhone: " + phone +
+    "\nEnquiry Type: " + interest +
+    "\n\nMessage:\n" + message
+  );
+
+  const recipient = "info@ascentworldwide.com";
+
+  window.location.href =
+    "mailto:" + recipient + "?subject=" + subject + "&body=" + body;
+});
+
+</script>
+
+</body>
+</html>
